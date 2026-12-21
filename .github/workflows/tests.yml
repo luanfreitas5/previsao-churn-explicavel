@@ -35,6 +35,10 @@ jobs:
           cache-dependency-glob: "uv.lock"
           python-version: ${{ matrix.python-version }}
 
+      - name: Instalar libomp (necessário para LightGBM no macOS)
+        if: runner.os == 'macOS'
+        run: brew install libomp
+
       - name: Instalar dependências
         run: uv sync --dev
 
