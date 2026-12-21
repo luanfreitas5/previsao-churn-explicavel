@@ -16,6 +16,7 @@ from types import TracebackType
 from typing import Any
 
 import mlflow
+import mlflow.sklearn as mlflow_sklearn
 import numpy as np
 import pandas as pd
 from mlflow.models import infer_signature
@@ -53,13 +54,13 @@ def compute_git_sha(require_clean_tree: bool = True) -> str:
     '13cc32a...'
     """
     try:
-        status = subprocess.run(  # nosec B603
+        status = subprocess.run(  # nosec B603 B607
             ["git", "status", "--porcelain"],
             capture_output=True,
             text=True,
             check=True,
         ).stdout.strip()
-        sha = subprocess.run(  # nosec B603
+        sha = subprocess.run(  # nosec B603 B607
             ["git", "rev-parse", "HEAD"],
             capture_output=True,
             text=True,
@@ -188,11 +189,11 @@ class MLflowTracker:
         >>> tracker.log_cv_folds("average_precision", [0.61, 0.6])  # doctest: +SKIP
         """
         for fold, score in enumerate(scores):
-            fold_tags = {**self.tags, "fold": str(fold)}
+            fold_tags = self.tags | {"fold": str(fold)}
             with mlflow.start_run(
                 run_name=f"{self.run_name}-fold{fold}", nested=True, tags=fold_tags
             ):
-                mlflow.log_metric(f"val_{metric}", float(score))
+                mlflow.log_metric(f"val_{metric}", score)
         values = np.asarray(scores, dtype=float)
         mlflow.log_metrics(
             {
@@ -221,7 +222,7 @@ class MLflowTracker:
         """
         sample = x_sample.head(100)
         signature = infer_signature(sample, model.predict_proba(sample))
-        mlflow.sklearn.log_model(
+        mlflow_sklearn.log_model(
             model,
             name="model",
             signature=signature,

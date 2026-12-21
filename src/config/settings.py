@@ -53,7 +53,6 @@ class MLflowConfig(BaseModel):
     tracking_uri: str = "sqlite:///mlflow.db"
     registered_model_name: str = "churn-lightgbm"
     require_clean_tree: bool = True  # recusa registrar run com alterações não commitadas
-    require_clean_tree: bool = True  # recusa registrar run com alterações não commitadas
 
 
 class ProjectConfig(BaseModel):

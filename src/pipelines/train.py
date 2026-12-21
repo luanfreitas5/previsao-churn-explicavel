@@ -63,7 +63,7 @@ def run_train(settings: Settings, paths: ProjectPaths) -> None:
 
     # Um run pai por modelo, com um run filho aninhado por fold.
     with MLflowTracker(settings.mlflow, run_name="baseline", tags=tags) as baseline_tracker:
-        baseline_tracker.log_params({**settings.model.baseline.model_dump(), "model": "baseline"})
+        baseline_tracker.log_params(settings.model.baseline.model_dump() | {"model": "baseline"})
         baseline_tracker.log_cv_folds(scoring, baseline_cv["scores"])
 
     # O modelo registrado é reajustado em todo o treino (não é o do último fold).
@@ -85,8 +85,8 @@ def run_train(settings: Settings, paths: ProjectPaths) -> None:
 
     with MLflowTracker(settings.mlflow, run_name="lightgbm", tags=tags) as tracker:
         tracker.log_params(
-            {
-                **settings.model.lightgbm.model_dump(),
+            settings.model.lightgbm.model_dump()
+            | {
                 "cv": "StratifiedKFold",
                 "n_splits": settings.cross_validation.n_splits,
             }

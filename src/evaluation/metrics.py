@@ -54,7 +54,7 @@ def evaluate_classification(
     # ``zero_division`` aceita 0/1/np.nan, mas o sklearn declara o parâmetro com
     # o default "warn", o que o type checker lê como str — daí os ignores abaixo.
     return {
-        "roc_auc": float(roc_auc_score(y_true, y_proba)),
+        "roc_auc": float(roc_auc_score(y_true, y_proba)),  # pyright: ignore[reportArgumentType]
         "average_precision": float(average_precision_score(y_true, y_proba)),
         "f1": float(f1_score(y_true, y_pred, zero_division=0)),  # pyright: ignore[reportArgumentType]
         "precision": float(precision_score(y_true, y_pred, zero_division=0)),  # pyright: ignore[reportArgumentType]

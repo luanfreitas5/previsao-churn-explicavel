@@ -64,7 +64,12 @@ def compute_calibration(
     {'brier': 0.18, 'prob_true': [...], 'prob_pred': [...]}
     """
     brier = float(brier_score_loss(y_true, y_proba))
-    prob_true, prob_pred = calibration_curve(y_true, y_proba, n_bins=n_bins, strategy="quantile")
+    prob_true, prob_pred = calibration_curve(
+        y_true,
+        y_proba,
+        n_bins=n_bins,  # pyright: ignore[reportArgumentType]
+        strategy="quantile",
+    )
     logger.info("Brier score = %.4f", brier)
     return {
         "brier": brier,
