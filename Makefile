@@ -3,7 +3,7 @@ UV := uv
 RUN := $(UV) run python -m src.main
 
 .DEFAULT_GOAL := help
-.PHONY: help install hooks update lint format typecheck security quality test smoke check \
+.PHONY: help install hooks update export lint format typecheck security quality test smoke check \
 	pre-commit update-hooks update-version features train evaluate explain pipeline reproduce \
 	app docs docs-serve docs-deploy docker-build docker-up docker-down profile clean clean-data \
 	clean-reports clean-notebooks
@@ -24,6 +24,9 @@ hooks:  ## Reinstala os hooks do pre-commit e regenera o baseline de segredos
 update:  ## Atualiza o lock e sincroniza todas as dependências
 	$(UV) lock --upgrade
 	$(UV) sync --all-groups --extra app
+	
+export:  ## Exporta requirements.txt para quem usa pip
+	$(UV) export --no-hashes --frozen -o requirements.txt
 
 # --- Qualidade --------------------------------------------------------------
 lint:  ## Lint + checagem de formatação (ruff, sem alterar arquivos)
