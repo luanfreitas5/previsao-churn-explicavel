@@ -24,7 +24,7 @@ hooks:  ## Reinstala os hooks do pre-commit e regenera o baseline de segredos
 update:  ## Atualiza o lock e sincroniza todas as dependências
 	$(UV) lock --upgrade
 	$(UV) sync --all-groups --extra app
-	
+
 export:  ## Exporta requirements.txt para quem usa pip
 	$(UV) export --no-hashes --frozen -o requirements.txt
 
