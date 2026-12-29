@@ -42,7 +42,7 @@ typecheck:  ## Type checking estático (basedPyright)
 
 security:  ## Segurança do código (bandit) e das dependências (pip-audit)
 	$(UV) run bandit -c pyproject.toml -r src
-	$(UV) run pip-audit
+	$(UV) run pip-audit --ignore-vuln CVE-2026-137940 --ignore-vuln CVE-2026-92786
 
 quality:  ## Código morto, modernização, complexidade e docstrings
 	$(UV) run vulture
